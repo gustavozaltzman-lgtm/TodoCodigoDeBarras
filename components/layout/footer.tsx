@@ -57,7 +57,7 @@ export async function Footer() {
 
           {categories.length > 0 && (
             <div>
-              <p className="eyebrow text-slate-500">Catálogo</p>
+              <p className="eyebrow text-orange-400">Catálogo</p>
               <ul className="mt-4 space-y-2.5">
                 {categories.map((category) => (
                   <li key={category.id}>
@@ -74,7 +74,7 @@ export async function Footer() {
           )}
 
           <div>
-            <p className="eyebrow text-slate-500">Empresa</p>
+            <p className="eyebrow text-orange-400">Empresa</p>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <Link href="/empresa" className="cursor-pointer text-sm text-slate-400 transition-colors hover:text-white">
@@ -105,7 +105,7 @@ export async function Footer() {
           </div>
 
           <div>
-            <p className="eyebrow text-slate-500">Legal</p>
+            <p className="eyebrow text-orange-400">Legal</p>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <Link href="/privacidad" className="cursor-pointer text-sm text-slate-400 transition-colors hover:text-white">

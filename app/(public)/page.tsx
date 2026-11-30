@@ -160,7 +160,7 @@ export default async function Home() {
 
         <div className="relative mx-auto grid max-w-6xl gap-12 px-4 pt-24 pb-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:pt-28 lg:pb-24">
           <div className="text-center lg:text-left">
-            <span className="eyebrow inline-flex items-center gap-2 text-orange-400 [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]">
+            <span className="eyebrow inline-flex items-center gap-2 text-[0.8rem] font-semibold text-orange-400 [text-shadow:0_1px_3px_rgba(0,0,0,0.8)]">
               <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
               Hardware para código de barras, QR, RFID y etiquetas inteligentes
             </span>
@@ -174,7 +174,7 @@ export default async function Home() {
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4 lg:justify-start">
               <Link
                 href="/catalogo"
-                className="w-full cursor-pointer rounded-md bg-accent px-6 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-accent/20 transition-colors hover:bg-orange-600 sm:w-auto"
+                className="w-full cursor-pointer rounded-md bg-orange-600 px-6 py-3 text-center text-sm font-semibold text-white shadow-lg shadow-accent/20 transition-colors hover:bg-orange-500 sm:w-auto"
               >
                 Ver catálogo
               </Link>
@@ -189,7 +189,7 @@ export default async function Home() {
 
           {/* Composicion de hardware real: impresora, escaner, movilidad, RFID */}
           <div className="mx-auto w-full max-w-sm">
-            <span className="eyebrow mb-3 block text-center text-slate-300 lg:text-left">
+            <span className="eyebrow mb-3 block text-center text-orange-400 [text-shadow:0_1px_3px_rgba(0,0,0,0.8)] lg:text-left">
               Destacados
             </span>
             <div className="grid grid-cols-2 gap-3 sm:gap-4">

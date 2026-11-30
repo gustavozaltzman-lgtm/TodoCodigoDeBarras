@@ -7,8 +7,12 @@ import { ProductCard } from "@/components/catalog/product-card";
 export const revalidate = 300;
 
 export async function generateStaticParams() {
-  const rows = await getAllPublishedBrandSlugs();
-  return rows.map(({ slug }) => ({ slug }));
+  try {
+    const rows = await getAllPublishedBrandSlugs();
+    return rows.map(({ slug }) => ({ slug }));
+  } catch {
+    return [];
+  }
 }
 
 type BrandPageProps = {

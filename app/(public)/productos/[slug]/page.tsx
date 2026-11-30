@@ -29,8 +29,14 @@ export const revalidate = 300;
 // el build y se regenera cada 5 min; los slugs nuevos se generan al primer
 // pedido (dynamicParams) y quedan en cache.
 export async function generateStaticParams() {
-  const rows = await getAllPublishedProductSlugs();
-  return rows.map(({ slug }) => ({ slug }));
+  try {
+    const rows = await getAllPublishedProductSlugs();
+    return rows.map(({ slug }) => ({ slug }));
+  } catch {
+    // Si la base no responde durante el build, no se rompe el deploy: las
+    // fichas se generan al primer pedido (dynamicParams) y quedan en cache.
+    return [];
+  }
 }
 
 type ProductPageProps = {

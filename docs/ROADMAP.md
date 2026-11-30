@@ -409,6 +409,19 @@ vive en el informe; acá el resumen para no tener que reabrirlo:
   Con teléfono ya cargado, `LocalBusiness` sigue bloqueado solo por el
   horario y por confirmar atención al público.
 
+- **Legibilidad del naranja sobre fondos oscuros (30/11/2026):** la clase
+  `.eyebrow` (`app/globals.css`) estaba fuera de `@layer`, así que su color
+  (`--color-accent`, naranja oscuro) pisaba a las utilidades de Tailwind
+  (`text-orange-400`, `text-slate-*`) y los títulos chicos del hero, de
+  "Destacados" y del footer se veían oscuros en el celular. Ahora está en
+  `@layer components` y esos textos usan `text-orange-400`; el eyebrow del
+  hero sube a 0,8 rem en seminegrita y los botones "Ver catálogo" (hero y
+  Empresa) usan `bg-orange-600` para destacar sobre el fondo oscuro. Regla:
+  sobre fondo oscuro, naranja claro (`orange-400`/`orange-600`), no
+  `--color-accent`. También `generateStaticParams` de producto y marca
+  captura errores de base durante el build para que una caída de Neon no
+  rompa el deploy.
+
 - **Auditoría de performance (nov. 2026, rama `perf/optimizacion`):**
   - *Hallazgo:* `/productos/[slug]` y `/marcas/[slug]` eran dinámicas (ƒ,
     `Cache-Control: no-store`): sin `generateStaticParams` Next 16 no hace

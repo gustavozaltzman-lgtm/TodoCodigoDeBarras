@@ -52,13 +52,18 @@ h6 {
   letter-spacing: -0.015em;
 }
 
-.eyebrow {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-accent);
+/* En @layer components para que las utilidades de Tailwind (text-orange-400,
+   text-slate-300...) puedan cambiar el color sobre fondos oscuros; sin la
+   capa, este color ganaba siempre y el texto naranja oscuro no se leia. */
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
 }
 
 .font-mono-data {

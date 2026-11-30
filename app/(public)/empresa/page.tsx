@@ -110,7 +110,7 @@ export default function EmpresaPage() {
           <p className="text-slate-300">¿Querés conocer nuestros productos?</p>
           <Link
             href="/catalogo"
-            className="mt-4 inline-block cursor-pointer rounded-md bg-accent px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition-colors hover:bg-orange-600"
+            className="mt-4 inline-block cursor-pointer rounded-md bg-orange-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition-colors hover:bg-orange-500"
           >
             Ver catálogo
           </Link>
