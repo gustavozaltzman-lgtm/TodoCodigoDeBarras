@@ -4,7 +4,7 @@ import { useCallback, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { siteConfig } from "@/lib/config/site";
-import { INDUSTRY_SOLUTIONS } from "@/lib/content/industry-solutions";
+import { INDUSTRY_SOLUTIONS, SOLUTIONS_ENABLED } from "@/lib/content/industry-solutions";
 // Buscador en vivo: se descarga al primer clic en la lupa.
 const SearchPanel = dynamic(() => import("./search-panel").then((m) => m.SearchPanel), {
   ssr: false,
@@ -54,6 +54,7 @@ export function Header() {
             Catálogo
           </Link>
 
+          {SOLUTIONS_ENABLED && (
           <div
             className="relative"
             onMouseEnter={() => setSolucionesOpen(true)}
@@ -85,6 +86,7 @@ export function Header() {
               </div>
             )}
           </div>
+          )}
 
           <Link
             href="/servicio-tecnico"
@@ -172,7 +174,7 @@ export function Header() {
                 >
                   {link.label}
                 </Link>
-                {link.href === "/catalogo" && (
+                {SOLUTIONS_ENABLED && link.href === "/catalogo" && (
                   <ul className="ml-3 flex flex-col gap-0.5 border-l border-border pl-3">
                     {INDUSTRY_SOLUTIONS.map((s) => (
                       <li key={s.slug}>

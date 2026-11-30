@@ -395,6 +395,20 @@ vive en el informe; acá el resumen para no tener que reabrirlo:
   Las columnas válidas son una lista cerrada, no se usa el valor de la URL
   en el SQL.
 
+- **Contacto y Soluciones (30/11/2026):** email comercial
+  **todocodigodebarras@gmail.com** y teléfono/WhatsApp **+54 9 11 2271-5561**
+  (mismo número) cargados en `companyInfo`; se muestran en Contacto,
+  footer y política de privacidad, y van en `Organization` JSON-LD
+  (`contactPoint` con teléfono y email). El WhatsApp ya no depende de la
+  variable `NEXT_PUBLIC_WHATSAPP_NUMBER`. Las notificaciones de leads siguen
+  yendo a `LEADS_NOTIFICATION_EMAIL` (Vercel); nueva `LEADS_FROM_EMAIL` para
+  el remitente. Las páginas **Soluciones por industria quedaron ocultas**
+  (decisión del usuario, etapa posterior): bandera `SOLUTIONS_ENABLED =
+  false` en `lib/content/industry-solutions.ts` quita el menú, el bloque de
+  Home y el sitemap, y las URLs responden 404; con `true` vuelve todo.
+  Con teléfono ya cargado, `LocalBusiness` sigue bloqueado solo por el
+  horario y por confirmar atención al público.
+
 - **Auditoría de performance (nov. 2026, rama `perf/optimizacion`):**
   - *Hallazgo:* `/productos/[slug]` y `/marcas/[slug]` eran dinámicas (ƒ,
     `Cache-Control: no-store`): sin `generateStaticParams` Next 16 no hace

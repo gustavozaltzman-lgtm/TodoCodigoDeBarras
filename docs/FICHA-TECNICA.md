@@ -231,10 +231,11 @@ Ver `.env.example` para la lista completa. Resumen:
 | Variable | Para qué |
 |---|---|
 | `DATABASE_URL` | Conexión a Neon (Postgres) |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | Número de WhatsApp centralizado (código de país, sin `+`) |
+| ~~`NEXT_PUBLIC_WHATSAPP_NUMBER`~~ | Ya no se usa: email, teléfono y WhatsApp están en `companyInfo` (`lib/config/site.ts`) |
 | `BLOB_READ_WRITE_TOKEN` | Subida de archivos a Vercel Blob |
 | `AUTH_SECRET` | Firma de la cookie de sesión del admin (32+ caracteres random) |
 | `RESEND_API_KEY` / `LEADS_NOTIFICATION_EMAIL` | Notificación por email de leads nuevos |
+| `LEADS_FROM_EMAIL` | Remitente de esos emails. Sin definir usa el sandbox de Resend, que **solo entrega al dueño de la cuenta**; para recibir en otra casilla hay que verificar un dominio en Resend |
 | `NEXT_PUBLIC_SITE_URL` | Dominio real del sitio (canonical, sitemap, OG) — **pendiente de confirmar en producción** |
 | `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` | Solo para `npm run db:seed` (crear/actualizar el usuario admin) |
 

@@ -1,5 +1,11 @@
 // Contenido de las paginas "Soluciones por Industria". Copy provisto
 // directamente por el cliente (no inventado) -- ver docs/ROADMAP.md.
+// Las paginas "Soluciones por industria" estan ocultas por ahora (decision del
+// cliente, a retomar como casos de exito de hardware). Con `false` no aparecen
+// en el menu, la Home ni el sitemap, y las URLs responden 404. Para volver a
+// mostrarlas alcanza con ponerlo en `true`.
+export const SOLUTIONS_ENABLED = false;
+
 export type IndustrySolution = {
   slug: string;
   title: string;

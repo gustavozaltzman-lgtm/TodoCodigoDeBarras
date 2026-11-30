@@ -6,6 +6,7 @@ import { getFeaturedProducts } from "@/features/products/queries";
 import { ProductCard } from "@/components/catalog/product-card";
 import { CategoryIcon } from "@/components/layout/category-icon";
 import { siteConfig } from "@/lib/config/site";
+import { SOLUTIONS_ENABLED } from "@/lib/content/industry-solutions";
 
 export const revalidate = 3600;
 
@@ -266,7 +267,8 @@ export default async function Home() {
         </section>
       )}
 
-      {/* Soluciones por industria */}
+      {/* Soluciones por industria (ocultas: ver SOLUTIONS_ENABLED) */}
+      {SOLUTIONS_ENABLED && (
       <section className="bg-muted">
         <div className="mx-auto max-w-6xl px-4 py-16">
           <span className="eyebrow">Soluciones</span>
@@ -295,6 +297,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Productos destacados */}
       {featuredProducts.length > 0 && (

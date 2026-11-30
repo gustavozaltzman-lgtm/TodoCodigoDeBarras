@@ -65,6 +65,17 @@ export default function ContactoPage() {
           {companyInfo.legalName} · CUIT {companyInfo.cuit}
         </p>
         <p>{companyAddressLine}</p>
+        <p className="mt-2">
+          Email:{" "}
+          <a href={`mailto:${companyInfo.email}`} className="text-accent hover:underline">
+            {companyInfo.email}
+          </a>
+          <br />
+          Teléfono y WhatsApp:{" "}
+          <a href={`tel:${companyInfo.phoneE164}`} className="text-accent hover:underline">
+            {companyInfo.phoneDisplay}
+          </a>
+        </p>
       </section>
     </main>
   );

@@ -23,13 +23,14 @@ export function organizationJsonLd() {
       postalCode: companyInfo.address.postalCode,
       addressCountry: companyInfo.address.country,
     },
-    // El telefono publicado del sitio es el WhatsApp comercial.
+    // Telefono y WhatsApp comercial: el mismo numero.
     contactPoint: siteConfig.whatsappNumber
       ? [
           {
             "@type": "ContactPoint",
             contactType: "sales",
-            telephone: `+${siteConfig.whatsappNumber}`,
+            telephone: companyInfo.phoneE164,
+            email: companyInfo.email,
             availableLanguage: "es",
           },
         ]

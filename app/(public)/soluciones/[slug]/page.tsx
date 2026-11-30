@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   INDUSTRY_SOLUTIONS,
+  SOLUTIONS_ENABLED,
   getIndustrySolution,
 } from "@/lib/content/industry-solutions";
 import { buildWhatsAppUrl, siteConfig, whatsappMessages } from "@/lib/config/site";
@@ -15,14 +16,14 @@ type SolucionPageProps = {
 };
 
 export function generateStaticParams() {
-  return INDUSTRY_SOLUTIONS.map((s) => ({ slug: s.slug }));
+  return (SOLUTIONS_ENABLED ? INDUSTRY_SOLUTIONS : []).map((s) => ({ slug: s.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: SolucionPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const solution = getIndustrySolution(slug);
+  const solution = SOLUTIONS_ENABLED ? getIndustrySolution(slug) : undefined;
   if (!solution) return {};
   return {
     title: `Soluciones para ${solution.title}`,
@@ -33,7 +34,7 @@ export async function generateMetadata({
 
 export default async function SolucionPage({ params }: SolucionPageProps) {
   const { slug } = await params;
-  const solution = getIndustrySolution(slug);
+  const solution = SOLUTIONS_ENABLED ? getIndustrySolution(slug) : undefined;
   if (!solution) notFound();
 
   const breadcrumb = breadcrumbJsonLd([

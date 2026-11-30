@@ -39,7 +39,9 @@ async function sendEmailNotification(payload: LeadNotificationPayload) {
 
   try {
     await resend.emails.send({
-      from: "TodoCodigoDeBarras <onboarding@resend.dev>",
+      // Remitente: el sandbox de Resend solo entrega al dueno de la cuenta; con
+      // un dominio verificado se configura LEADS_FROM_EMAIL.
+      from: process.env.LEADS_FROM_EMAIL || "TodoCodigoDeBarras <onboarding@resend.dev>",
       to,
       replyTo: payload.email,
       subject: `Nueva consulta: ${TYPE_LABELS[payload.type]} — ${payload.name}`,

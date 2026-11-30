@@ -29,7 +29,11 @@ export default function PrivacidadPage() {
             {companyInfo.legalName} es responsable del tratamiento de los
             datos personales que se recopilan a través de este sitio web.
             Ante cualquier consulta
-            sobre esta política podés escribirnos a través del{" "}
+            sobre esta política podés escribirnos a{" "}
+            <a href={`mailto:${companyInfo.email}`} className="text-accent hover:underline">
+              {companyInfo.email}
+            </a>{" "}
+            o a través del{" "}
             <a href="/contacto" className="text-accent hover:underline">
               formulario de contacto
             </a>
@@ -81,7 +85,7 @@ export default function PrivacidadPage() {
             De acuerdo con la Ley 25.326 de Protección de Datos Personales,
             tenés derecho a acceder, rectificar, actualizar o solicitar la
             eliminación de tus datos personales. Podés ejercer estos derechos
-            escribiéndonos a través del formulario de contacto. La Agencia de
+            escribiéndonos a {companyInfo.email} o a través del formulario de contacto. La Agencia de
             Acceso a la Información Pública, en su carácter de Órgano de
             Control de la Ley 25.326, tiene la atribución de atender las
             denuncias y reclamos que se interpongan con relación al
