@@ -96,6 +96,22 @@ necesidad técnica todavía — ver `ROADMAP.md`).
 - **Pendiente**: `/insumos` (~0,7 s, consultas en cadena), medir Core Web
   Vitals sobre el sitio desplegado y redimensionar fotos al subirlas.
 
+### Contacto, Soluciones y estilos
+
+- **Datos de contacto**: `companyInfo` (`lib/config/site.ts`) es la fuente
+  única de razón social, CUIT, domicilio, email (`todocodigodebarras@gmail.com`),
+  teléfono y número de WhatsApp (el mismo, `+54 9 11 2271-5561`). Los usan
+  Contacto, footer, legales, `buildWhatsAppUrl` y el JSON-LD `Organization`.
+- **Soluciones por industria**: ocultas con `SOLUTIONS_ENABLED = false`
+  (`lib/content/industry-solutions.ts`). Controla menú, Home, sitemap y las
+  rutas `/soluciones/[slug]` (404 cuando está apagada).
+- **Color sobre fondo oscuro**: `.eyebrow` vive en `@layer components`
+  (`app/globals.css`) para que las utilidades de Tailwind lo puedan
+  sobrescribir. Sobre fondos oscuros usar `text-orange-400`, no
+  `text-accent` (naranja oscuro, pensado para fondo claro).
+- **Build sin base**: `generateStaticParams` de producto y marca devuelve
+  `[]` si Neon no responde, para que el deploy no se rompa.
+
 ## Arquitectura de código
 
 Feature-based. Cada dominio de negocio vive en `features/<dominio>/`:
@@ -265,6 +281,15 @@ npm run db:seed             # crear/actualizar el usuario admin (usa SEED_ADMIN_
   caso). El token `BLOB_READ_WRITE_TOKEN` debe estar tanto en `.env.local`
   (desarrollo local) como en las Environment Variables de Vercel
   (producción) — confirmado configurado en ambos lugares.
+
+- **Resend (email de leads):** con el remitente de prueba
+  (`onboarding@resend.dev`) solo se entrega al email dueño de la cuenta de
+  Resend. Para enviar a `todocodigodebarras@gmail.com` hay que verificar el
+  dominio `todocodigodebarras.com.ar` en Resend (registros DNS en
+  Hostinger) y definir `LEADS_FROM_EMAIL` en Vercel. **Pendiente**: la
+  variable `LEADS_NOTIFICATION_EMAIL` ya se cambió a esa casilla, así que
+  hasta verificar el dominio los avisos pueden no llegar (las consultas
+  igual quedan en `/admin/consultas`).
 
 No hay Render ni ningún otro servicio adicional — decisión explícita
 documentada en `ROADMAP.md` (sin necesidad técnica todavía).

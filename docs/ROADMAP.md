@@ -408,6 +408,11 @@ vive en el informe; acá el resumen para no tener que reabrirlo:
   Home y el sitemap, y las URLs responden 404; con `true` vuelve todo.
   Con teléfono ya cargado, `LocalBusiness` sigue bloqueado solo por el
   horario y por confirmar atención al público.
+  **Pendiente:** `LEADS_NOTIFICATION_EMAIL` se cambió en Vercel a
+  `todocodigodebarras@gmail.com`, pero el remitente de prueba de Resend solo
+  entrega al dueño de la cuenta: falta verificar el dominio en Resend
+  (DNS en Hostinger) y cargar `LEADS_FROM_EMAIL`. Hasta entonces los avisos
+  pueden no llegar; las consultas quedan guardadas en `/admin/consultas`.
 
 - **Legibilidad del naranja sobre fondos oscuros (30/11/2026):** la clase
   `.eyebrow` (`app/globals.css`) estaba fuera de `@layer`, así que su color
