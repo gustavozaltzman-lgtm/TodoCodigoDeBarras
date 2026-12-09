@@ -158,9 +158,10 @@ Tablas principales:
 - **`users`** — admins del panel (`email`, `password_hash`, `role`)
 - **`brands`** — marcas (con `status` de publicación)
 - **`categories`** — categorías/subcategorías (auto-referenciada por `parent_id`)
-- **`products`** — productos, con `sku` (único), `mpn`, `price`, `cost_price`
-  y `currency` (USD; precio y costo son internos, no se muestran en el
-  sitio), `condition`, `availability`, `status` de publicación,
+- **`products`** — productos, con `sku` (único), `mpn`, `price` (precio
+  de lista SIN IVA, se muestra como "USD X + IVA"), `vat_coefficient`
+  (1,21 / 1,105, interno), `cost_price` (interno, hoy vacío) y `currency`
+  (USD), `condition`, `availability`, `status` de publicación,
   `is_featured`
 - **`product_images`**, **`product_specifications`**, **`product_documents`**
   — datos hijos de producto (imágenes, specs técnicas, fichas/manuales)

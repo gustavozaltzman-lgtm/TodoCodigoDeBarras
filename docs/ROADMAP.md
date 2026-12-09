@@ -143,8 +143,8 @@ vive en el informe; acá el resumen para no tener que reabrirlo:
   del dato en vez de usar una imagen de un reseller. Marcas nuevas creadas:
   Epson, Topaz, Honeywell, Bluebird. Categorías nuevas: Impresoras >
   Tarjetas, Insumos y Consumibles > Etiquetas RFID e Insumos y Consumibles >
-  Repuestos y Accesorios. Precio cargado pero sin mostrar en ninguna página
-  pública (decisión del usuario, ver P1 de `Offer` en JSON-LD abajo).
+  Repuestos y Accesorios. Precio cargado; hoy se muestra como "USD X + IVA"
+  (ver "Precios en el admin" abajo).
 - Catálogo real cargado (contenido, no código — vía scripts puntuales
   contra Neon, no viven en el repo): marcas **Zebra** y **TSC** (publicadas);
   5 categorías top-level — **Impresoras** (con subcategorías Escritorio e
@@ -185,8 +185,8 @@ vive en el informe; acá el resumen para no tener que reabrirlo:
   discontinued) en `products`, y valor `compatible` agregado a
   `relationship_type` (antes solo `related`/`accessory`). Migración
   aplicada en Neon, conectado a formulario admin, validación Zod y JSON-LD
-  de producto (`mpn`). Sin `Offer` todavía — sigue bloqueado por la
-  decisión de política de precios (ver P1 abajo).
+  de producto (`mpn`). `Offer` se agregó después, junto con los precios públicos
+  (ver "Precios en el admin" abajo).
 - **P1 — cantidad/volumen en leads:** columna `inquiries.quantity`
   (texto libre: "2 cajas", "500 unidades"), conectada a formulario público,
   validación, notificación por email y tabla de admin.
@@ -285,8 +285,7 @@ vive en el informe; acá el resumen para no tener que reabrirlo:
     `LocalBusiness` y Google Business Profile); detalle del servicio técnico
     (marcas que atiende, tipos de reparación, plazos); certificaciones o
     partnerships con fabricantes (el cliente confirmó que no hay);
-    `Offer` (política de precios: la respuesta fue ambigua, "mostrar o
-    consultar", falta definirla); logo para `Organization`; dominio
+    ~~`Offer`~~ (resuelto: se muestran precios USD + IVA); logo para `Organization`; dominio
     definitivo (`NEXT_PUBLIC_SITE_URL`).
   - *No hecho todavía (contenido o research externo):* guías
     `TechArticle`/`HowTo`, buscador de compatibilidad insumo↔impresora,
@@ -520,8 +519,10 @@ vive en el informe; acá el resumen para no tener que reabrirlo:
   Registro de decisiones y dudas de la carga: `docs/LOG-2026-08-28-carga-nocturna.md`.
 
 **Pendiente — P1:**
-- `Offer` en el JSON-LD de producto (requiere antes decidir política de
-  precios: ¿mostrar precio o siempre "consultar"?).
+- ~~`Offer` en el JSON-LD de producto~~ — hecho (precios públicos en USD + IVA).
+  Pendiente: revisar precio del cabezal ZT420 (USD 1.270,50, parece alto) y
+  corregir el IVA de los SKU 4004, 4030, 4091 y 4099 (el Excel no coincide
+  con 10,5 % ni 21 %).
 - Las 5 páginas de `/soluciones/[slug]` (`lib/content/industry-solutions.ts`)
   hoy son muy flacas (título + una línea + 2 botones). Decisión del usuario:
   no es prioridad ahora, pero cuando se retome **no** desarrollarlas como

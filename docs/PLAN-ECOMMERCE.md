@@ -9,7 +9,7 @@
 | Pieza | Estado hoy | Para vender online |
 |---|---|---|
 | Stack | Next.js 16 con Server Actions y Route Handlers, Neon, Drizzle, Vercel, Resend | Alcanza, sin infraestructura nueva |
-| Precio | `price` y `cost_price` en `numeric(12,2)`, `currency` por defecto USD. 55 de 63 publicados tienen precio, internos y sin mostrar | Hay que decidir la política de precios |
+| Precio | `price` y `cost_price` en `numeric(12,2)`, `currency` por defecto USD. 55 de 63 publicados tienen precio, internos y sin mostrar | Los precios ya se muestran en el sitio como USD + IVA (dic. 2026); `price` es sin IVA y `vat_coefficient` tiene la alícuota |
 | SKU | `sku` único | Listo |
 | Stock | Solo el enum `availability`, sin cantidad (decisión vigente: dejarlo así) | **Bloqueante**: cantidad o regla "disponible = vendible" |
 | Peso y dimensiones | No existen | Necesarios para envíos |
@@ -28,7 +28,7 @@ Datos al 25/11/2026: 151 productos; 63 publicados (55 con precio), 88 en borrado
 
 1. **Política de precios.** Propuesta mixta: `sale_mode` = `online` (precio visible y botón Comprar) o `quote` (cotización actual). Empezar con insumos y equipos de escritorio en `online`, el resto en `quote`.
 2. **Moneda.** Precios en USD. Recomendado: cotización manual cargada en el admin, con fecha visible, congelada en la orden al crearla. Alternativa: API de dólar oficial (depende de un tercero y de elegir oficial/blue/MEP).
-3. **IVA.** Confirmar con el contador si los precios cargados incluyen IVA. Validar también la alícuota: el 10,5 % aplica a ciertos bienes de capital, no a todo el hardware.
+3. **IVA.** ~~Confirmar si los precios cargados incluyen IVA~~: resuelto, `price` es SIN IVA (Excel `precio_valor1`; `precio_valor2` es con IVA). Validar también la alícuota: el 10,5 % aplica a ciertos bienes de capital, no a todo el hardware.
 4. **Stock.** A: agregar `stock_qty` y descontar al aprobarse el pago. B: mantener el enum y confirmar disponibilidad a mano (más rápido, riesgo de vender lo que no hay).
 5. **Envíos.** Retiro gratis en Pizarro 5201 y tarifa plana por zona (CABA, GBA, interior). Cálculo por código postal (Andreani, Correo Argentino) como mejora posterior.
 6. **Facturación.** Mercado Pago no factura. Definir si se factura a mano, con el sistema actual o con ARCA vía un servicio de terceros.
