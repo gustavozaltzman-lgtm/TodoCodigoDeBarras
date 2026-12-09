@@ -30,6 +30,11 @@ function parseProductForm(formData: FormData) {
     categoryId: formData.get("categoryId") || undefined,
     model: formData.get("model") || undefined,
     mpn: formData.get("mpn") || undefined,
+    sku: (formData.get("sku") as string | null)?.trim() || null,
+    currency: formData.get("currency") || "USD",
+    price: (formData.get("price") as string | null) ?? null,
+    costPrice: (formData.get("costPrice") as string | null) ?? null,
+    vatCoefficient: (formData.get("vatCoefficient") as string | null) ?? null,
     condition: formData.get("condition") || "new",
     availability: formData.get("availability") || "in_stock",
     shortDescription: formData.get("shortDescription") || undefined,
@@ -40,6 +45,15 @@ function parseProductForm(formData: FormData) {
     seoTitle: formData.get("seoTitle") || undefined,
     seoDescription: formData.get("seoDescription") || undefined,
   });
+}
+
+// SKU y slug son unicos: un choque se informa en vez de romper la pagina.
+function friendlyDbError(error: unknown): string {
+  const text = JSON.stringify(error, Object.getOwnPropertyNames(error ?? {}));
+  if (text.includes("products_sku_idx")) return "Ya existe otro producto con ese SKU.";
+  if (text.includes("products_slug_unique") || text.includes("slug"))
+    return "Ya existe otro producto con ese slug.";
+  return "No se pudo guardar el producto. Intentá de nuevo.";
 }
 
 export async function createProductAction(
@@ -53,15 +67,20 @@ export async function createProductAction(
     return { error: parsed.error.issues[0]?.message ?? "Datos invalidos" };
   }
 
-  const [created] = await db
-    .insert(products)
-    .values({
-      ...parsed.data,
-      brandId: parsed.data.brandId ?? null,
-      categoryId: parsed.data.categoryId ?? null,
-      publishedAt: parsed.data.status === "published" ? new Date() : null,
-    })
-    .returning();
+  let created;
+  try {
+    [created] = await db
+      .insert(products)
+      .values({
+        ...parsed.data,
+        brandId: parsed.data.brandId ?? null,
+        categoryId: parsed.data.categoryId ?? null,
+        publishedAt: parsed.data.status === "published" ? new Date() : null,
+      })
+      .returning();
+  } catch (error) {
+    return { error: friendlyDbError(error) };
+  }
 
   revalidatePath("/admin/productos");
   revalidatePath("/");
@@ -81,18 +100,23 @@ export async function updateProductAction(
     return { error: parsed.error.issues[0]?.message ?? "Datos invalidos" };
   }
 
-  await db
-    .update(products)
-    .set({
-      ...parsed.data,
-      brandId: parsed.data.brandId ?? null,
-      categoryId: parsed.data.categoryId ?? null,
-      updatedAt: new Date(),
-    })
-    .where(eq(products.id, id));
+  try {
+    await db
+      .update(products)
+      .set({
+        ...parsed.data,
+        brandId: parsed.data.brandId ?? null,
+        categoryId: parsed.data.categoryId ?? null,
+        updatedAt: new Date(),
+      })
+      .where(eq(products.id, id));
+  } catch (error) {
+    return { error: friendlyDbError(error) };
+  }
 
   revalidatePath("/admin/productos");
   revalidatePath(`/admin/productos/${id}`);
+  revalidatePath(`/productos/${parsed.data.slug}`);
   revalidatePath("/");
   updateTag("catalog-nav");
   redirect(`/admin/productos/${id}`);

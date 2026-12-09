@@ -1,5 +1,29 @@
 import { z } from "zod";
 
+// "1.867,45" y "1867,45" y "1867.45" -> 1867.45. Con coma decimal, los puntos
+// son separadores de miles.
+function parseNumber(text: string): number {
+  const t = text.includes(",") ? text.replace(/\./g, "").replace(",", ".") : text;
+  return Number(t);
+}
+
+// Importe opcional: texto del formulario -> "1234.50" (2 decimales) o null.
+function moneyField(label: string) {
+  return z
+    .string()
+    .trim()
+    .nullable()
+    .transform((v, ctx) => {
+      if (!v) return null;
+      const n = parseNumber(v);
+      if (!Number.isFinite(n) || n < 0 || n > 99999999) {
+        ctx.addIssue({ code: "custom", message: `${label}: ingresá un importe válido` });
+        return z.NEVER;
+      }
+      return n.toFixed(2);
+    });
+}
+
 export const productSchema = z.object({
   name: z.string().trim().min(2, "Ingresa un nombre"),
   slug: z.string().trim().min(2, "Ingresa un slug"),
@@ -7,6 +31,27 @@ export const productSchema = z.object({
   categoryId: z.coerce.number().int().positive().optional(),
   model: z.string().trim().optional(),
   mpn: z.string().trim().optional(),
+  // Codigo y precio. Vacio = null (borra el dato). Los numeros aceptan coma.
+  sku: z.string().trim().max(50, "El SKU es demasiado largo").nullable(),
+  currency: z.enum(["USD", "ARS"]).default("USD"),
+  price: moneyField("Precio de lista"),
+  costPrice: moneyField("Costo"),
+  vatCoefficient: z
+    .string()
+    .trim()
+    .nullable()
+    .transform((v, ctx) => {
+      if (!v) return null;
+      const n = parseNumber(v);
+      if (!Number.isFinite(n) || n < 1 || n > 2) {
+        ctx.addIssue({
+          code: "custom",
+          message: "El coeficiente de IVA debe estar entre 1 y 2 (ej. 1,21 o 1,105)",
+        });
+        return z.NEVER;
+      }
+      return n.toFixed(3);
+    }),
   condition: z.enum(["new", "refurbished", "used"]).default("new"),
   availability: z
     .enum(["in_stock", "out_of_stock", "preorder", "discontinued"])

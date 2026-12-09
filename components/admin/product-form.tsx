@@ -14,6 +14,11 @@ type Product = {
   categoryId: number | null;
   model: string | null;
   mpn: string | null;
+  sku: string | null;
+  currency: string;
+  price: string | null;
+  costPrice: string | null;
+  vatCoefficient: string | null;
   condition: "new" | "refurbished" | "used";
   availability: "in_stock" | "out_of_stock" | "preorder" | "discontinued";
   shortDescription: string | null;
@@ -44,6 +49,20 @@ export function ProductForm({
   const [state, formAction, pending] = useActionState(action, initialState);
   const [slug, setSlug] = useState(product?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(Boolean(product));
+  const [price, setPrice] = useState(product?.price ?? "");
+  const [vat, setVat] = useState(
+    product?.vatCoefficient ? String(Number(product.vatCoefficient)) : ""
+  );
+  const [currency, setCurrency] = useState(product?.currency ?? "USD");
+  const priceNum = Number(price.replace(",", "."));
+  const vatNum = Number(vat.replace(",", "."));
+  const priceWithVat =
+    price && vat && Number.isFinite(priceNum) && Number.isFinite(vatNum) && vatNum >= 1
+      ? (priceNum * vatNum).toLocaleString("es-AR", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })
+      : null;
 
   return (
     <form action={formAction} className="max-w-2xl space-y-4">
@@ -143,6 +162,94 @@ export function ProductForm({
           />
         </div>
       </div>
+
+      <fieldset className="space-y-4 rounded-lg border border-border bg-white p-4">
+        <legend className="px-1 text-sm font-semibold text-primary">
+          Código y precio (uso interno, no se muestra en el sitio)
+        </legend>
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-1">
+            <label htmlFor="sku" className={labelClass}>
+              SKU
+            </label>
+            <input
+              id="sku"
+              name="sku"
+              defaultValue={product?.sku ?? ""}
+              className={inputClass}
+            />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="currency" className={labelClass}>
+              Moneda
+            </label>
+            <select
+              id="currency"
+              name="currency"
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value)}
+              className={`${inputClass} cursor-pointer`}
+            >
+              <option value="USD">USD (dólares)</option>
+              <option value="ARS">ARS (pesos)</option>
+            </select>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-1">
+            <label htmlFor="price" className={labelClass}>
+              Precio de lista (sin IVA)
+            </label>
+            <input
+              id="price"
+              name="price"
+              inputMode="decimal"
+              placeholder="0,00"
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="vatCoefficient" className={labelClass}>
+              Coeficiente de IVA
+            </label>
+            <input
+              id="vatCoefficient"
+              name="vatCoefficient"
+              inputMode="decimal"
+              placeholder="1,21"
+              value={vat}
+              onChange={(e) => setVat(e.target.value)}
+              className={inputClass}
+            />
+            <p className="text-xs text-secondary">
+              1,21 = IVA 21 % · 1,105 = IVA 10,5 %. Vacío = sin definir.
+            </p>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-1">
+            <label htmlFor="costPrice" className={labelClass}>
+              Costo
+            </label>
+            <input
+              id="costPrice"
+              name="costPrice"
+              inputMode="decimal"
+              placeholder="0,00"
+              defaultValue={product?.costPrice ?? ""}
+              className={inputClass}
+            />
+          </div>
+          <div className="space-y-1">
+            <span className={labelClass}>Precio con IVA (calculado)</span>
+            <p className="rounded-md border border-border bg-muted px-3 py-2 text-sm text-primary">
+              {priceWithVat ? `${currency} ${priceWithVat}` : "—"}
+            </p>
+          </div>
+        </div>
+      </fieldset>
 
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-1">

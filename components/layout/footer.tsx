@@ -122,6 +122,12 @@ export async function Footer() {
         </div>
 
         <div className="mt-12 border-t border-white/10 pt-6 text-sm text-slate-500">
+          <p className="mb-3 max-w-3xl text-xs leading-relaxed text-slate-400">
+            Los precios están expresados en dólares estadounidenses (USD) y no
+            incluyen IVA. El dólar es el del Banco de la Nación Argentina
+            (BNA), tipo vendedor, cotización del cierre del día anterior a la
+            fecha de facturación.
+          </p>
           <p>
             {companyInfo.legalName} · CUIT {companyInfo.cuit} · {companyAddressLine}
           </p>

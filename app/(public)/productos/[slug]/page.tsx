@@ -21,8 +21,21 @@ import {
   whatsappMessages,
 } from "@/lib/config/site";
 import { breadcrumbJsonLd, jsonLdToScript } from "@/lib/seo/jsonld";
+import { ProductPrice } from "@/components/catalog/product-price";
 
 export const revalidate = 300;
+
+const AVAILABILITY_SCHEMA = {
+  in_stock: "InStock",
+  out_of_stock: "OutOfStock",
+  preorder: "PreOrder",
+  discontinued: "Discontinued",
+} as const;
+const CONDITION_SCHEMA = {
+  new: "NewCondition",
+  refurbished: "RefurbishedCondition",
+  used: "UsedCondition",
+} as const;
 
 // Sin generateStaticParams Next 16 renderiza la ficha en cada visita (ƒ) y
 // `revalidate` no aplica. Con la lista de slugs publicados se prerenderiza en
@@ -100,6 +113,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
         imageUrl={item.images[0]?.url}
         imageAlt={item.images[0]?.alt}
         availability={item.availability}
+        price={item.price}
+        currency={item.currency}
       />
     ));
 
@@ -124,6 +139,23 @@ export default async function ProductPage({ params }: ProductPageProps) {
       : undefined,
     image: product.images.map((img) => img.url),
     url: `${siteConfig.url}/productos/${product.slug}`,
+    // Precio de lista en USD, sin IVA. Solo si el producto tiene precio.
+    offers: product.price
+      ? {
+          "@type": "Offer",
+          url: `${siteConfig.url}/productos/${product.slug}`,
+          price: Number(product.price).toFixed(2),
+          priceCurrency: product.currency,
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            price: Number(product.price).toFixed(2),
+            priceCurrency: product.currency,
+            valueAddedTaxIncluded: false,
+          },
+          availability: `https://schema.org/${AVAILABILITY_SCHEMA[product.availability]}`,
+          itemCondition: `https://schema.org/${CONDITION_SCHEMA[product.condition]}`,
+        }
+      : undefined,
   };
 
   const breadcrumb = breadcrumbJsonLd([
@@ -186,6 +218,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </h1>
           <div className="mt-2">
             <AvailabilityBadge availability={product.availability} />
+          </div>
+          <div className="mt-3">
+            <ProductPrice price={product.price} currency={product.currency} size="lg" />
           </div>
           {(product.model || product.mpn) && (
             <p className="font-mono-data mt-2 text-xs text-secondary">

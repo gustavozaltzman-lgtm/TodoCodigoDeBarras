@@ -11,7 +11,7 @@ export type AdminProductFilters = {
   dir?: SortDir;
 };
 
-export const PRODUCT_SORT_COLUMNS = ["name", "brand", "category", "status", "featured"] as const;
+export const PRODUCT_SORT_COLUMNS = ["name", "brand", "category", "status", "featured", "price"] as const;
 export type ProductSortColumn = (typeof PRODUCT_SORT_COLUMNS)[number];
 
 const PAGE_SIZE = 20;
@@ -26,6 +26,7 @@ function orderFor(sort: ProductSortColumn | undefined, dir: SortDir): SQL[] {
     category: categories.name,
     status: products.status,
     featured: products.isFeatured,
+    price: products.price,
   }[sort];
   const direction = dir === "desc" ? sql.raw("desc") : sql.raw("asc");
   return [sql`${column} ${direction} nulls last`, asc(products.name), asc(products.id)];
@@ -52,6 +53,8 @@ export async function getAllProductsAdmin(filters: AdminProductFilters) {
         slug: products.slug,
         status: products.status,
         isFeatured: products.isFeatured,
+        price: products.price,
+        currency: products.currency,
         brandName: brands.name,
         categoryName: categories.name,
         createdAt: products.createdAt,

@@ -316,6 +316,8 @@ export default async function Home() {
                   imageUrl={product.images[0]?.url}
                   imageAlt={product.images[0]?.alt}
                   availability={product.availability}
+                  price={product.price}
+                  currency={product.currency}
                   priority={index === 0}
                 />
               ))}

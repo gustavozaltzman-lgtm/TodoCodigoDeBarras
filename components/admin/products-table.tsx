@@ -20,12 +20,14 @@ type ProductRow = {
   slug: string;
   status: Status;
   isFeatured: boolean;
+  price: string | null;
+  currency: string;
   brandName: string | null;
   categoryName: string | null;
 };
 
 export type ProductSortLinks = Record<
-  "name" | "brand" | "category" | "status" | "featured",
+  "name" | "brand" | "category" | "status" | "featured" | "price",
   { href: string; direction: SortDir | null }
 >;
 
@@ -107,6 +109,7 @@ export function ProductsTable({
               <SortableTh label="Nombre" {...sortLinks.name} />
               <SortableTh label="Marca" {...sortLinks.brand} />
               <SortableTh label="Categoría" {...sortLinks.category} />
+              <SortableTh label="Precio" {...sortLinks.price} />
               <SortableTh label="Estado" {...sortLinks.status} />
               <SortableTh label="Destacado" {...sortLinks.featured} />
               <th className="px-4 py-2 text-right">Acciones</th>
@@ -127,6 +130,14 @@ export function ProductsTable({
                 <td className="px-4 py-2 font-medium text-primary">{product.name}</td>
                 <td className="px-4 py-2 text-secondary">{product.brandName ?? "—"}</td>
                 <td className="px-4 py-2 text-secondary">{product.categoryName ?? "—"}</td>
+                <td className="whitespace-nowrap px-4 py-2 text-secondary">
+                  {product.price !== null
+                    ? `${product.currency} ${Number(product.price).toLocaleString("es-AR", {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2,
+                      })}`
+                    : "—"}
+                </td>
                 <td className="px-4 py-2">
                   <StatusSelectForm
                     id={product.id}
@@ -152,7 +163,7 @@ export function ProductsTable({
             ))}
             {items.length === 0 && (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-secondary">
+                <td colSpan={8} className="px-4 py-8 text-center text-secondary">
                   No hay productos que coincidan con el filtro.
                 </td>
               </tr>

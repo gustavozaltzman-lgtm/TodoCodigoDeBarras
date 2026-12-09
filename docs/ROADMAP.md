@@ -414,6 +414,20 @@ vive en el informe; acá el resumen para no tener que reabrirlo:
   (DNS en Hostinger) y cargar `LEADS_FROM_EMAIL`. Hasta entonces los avisos
   pueden no llegar; las consultas quedan guardadas en `/admin/consultas`.
 
+- **Precios en el admin (dic. 2026):** el formulario de producto ahora edita
+  SKU, moneda (USD/ARS), precio de lista, costo y **coeficiente de IVA**
+  (columna nueva `products.vat_coefficient`, `numeric(5,3)`, migración
+  `drizzle/0007_modern_silver_fox.sql` aplicada en Neon; 1,21 = 21 %,
+  1,105 = 10,5 %, null = sin definir), con el precio con IVA calculado en
+  vivo; y la lista de Productos tiene columna Precio ordenable.
+  **Precios públicos (decisión del usuario):** se muestra el precio de lista
+  en USD + IVA en tarjetas (Home, catálogo, categoría, marca, relacionados) y
+  en la ficha (`components/catalog/product-price.tsx`); sin precio dice
+  "Consultar precio". La leyenda (dólar BNA, tipo vendedor, cierre del día
+  anterior a la fecha de facturación) va una sola vez en el pie del sitio y
+  en Términos. El JSON-LD de producto incluye `Offer` (sin IVA). El costo
+  nunca se publica. Pendiente: cargar el coeficiente de IVA por producto.
+
 - **Legibilidad del naranja sobre fondos oscuros (30/11/2026):** la clase
   `.eyebrow` (`app/globals.css`) estaba fuera de `@layer`, así que su color
   (`--color-accent`, naranja oscuro) pisaba a las utilidades de Tailwind

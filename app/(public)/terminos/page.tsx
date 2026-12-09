@@ -42,8 +42,12 @@ export default function TerminosPage() {
             industrial, junto con sus insumos y servicios técnicos asociados.
             Este sitio web tiene fines informativos y de generación de
             consultas comerciales: <strong>no procesa pagos ni ventas
-            online</strong>. Toda cotización, precio o condición comercial se
-            confirma directamente con nuestro equipo, fuera del sitio.
+            online</strong>. Los precios publicados son de lista, están
+            expresados en dólares estadounidenses (USD) más IVA, y el dólar es
+            el del Banco de la Nación Argentina (BNA), tipo vendedor,
+            cotización del cierre del día anterior a la fecha de facturación.
+            Toda cotización o condición comercial definitiva se confirma
+            directamente con nuestro equipo, fuera del sitio.
           </p>
         </section>
 

@@ -135,6 +135,9 @@ export const products = pgTable(
     price: numeric("price", { precision: 12, scale: 2 }),
     costPrice: numeric("cost_price", { precision: 12, scale: 2 }),
     currency: varchar("currency", { length: 3 }).notNull().default("USD"),
+    // Coeficiente de IVA: multiplicador sobre el precio de lista (1.210 = 21 %,
+    // 1.105 = 10,5 %). Null = sin definir. Solo uso interno por ahora.
+    vatCoefficient: numeric("vat_coefficient", { precision: 5, scale: 3 }),
     condition: productCondition("condition").notNull().default("new"),
     availability: productAvailability("availability")
       .notNull()

@@ -65,6 +65,8 @@ export default async function BrandPage({ params }: BrandPageProps) {
               imageUrl={product.image?.url}
               imageAlt={product.image?.alt}
               availability={product.availability}
+              price={product.price}
+              currency={product.currency}
               priority={index === 0}
             />
           ))}

@@ -137,6 +137,8 @@ export async function getCatalogProducts(filters: CatalogFilters) {
         slug: products.slug,
         shortDescription: products.shortDescription,
         availability: products.availability,
+        price: products.price,
+        currency: products.currency,
         brandName: brands.name,
         categoryName: categories.name,
       })

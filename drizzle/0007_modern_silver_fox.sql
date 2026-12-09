@@ -1,0 +1,1 @@
+ALTER TABLE "products" ADD COLUMN "vat_coefficient" numeric(5, 3);

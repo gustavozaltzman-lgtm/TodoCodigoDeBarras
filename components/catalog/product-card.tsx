@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AvailabilityBadge } from "./availability-badge";
 import { CompareToggle } from "./compare-toggle";
+import { ProductPrice } from "./product-price";
 
 type Availability = "in_stock" | "out_of_stock" | "preorder" | "discontinued";
 
@@ -12,6 +13,9 @@ type ProductCardProps = {
   imageUrl?: string | null;
   imageAlt?: string | null;
   availability?: Availability | null;
+  // undefined = no mostrar precio; null = "Consultar precio".
+  price?: string | null;
+  currency?: string;
   priority?: boolean;
 };
 
@@ -22,6 +26,8 @@ export function ProductCard({
   imageUrl,
   imageAlt,
   availability,
+  price,
+  currency,
   priority = false,
 }: ProductCardProps) {
   return (
@@ -50,6 +56,11 @@ export function ProductCard({
       </div>
       <p className="mt-3 text-sm font-medium text-primary">{name}</p>
       {brandName && <p className="text-xs text-secondary">{brandName}</p>}
+      {price !== undefined && (
+        <div className="mt-2">
+          <ProductPrice price={price} currency={currency} />
+        </div>
+      )}
     </Link>
     {/* Fuera del link: un boton no puede ir dentro de un enlace */}
     <CompareToggle slug={slug} name={name} className="absolute right-6 top-6" />
