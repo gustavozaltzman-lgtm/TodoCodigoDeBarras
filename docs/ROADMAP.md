@@ -426,7 +426,13 @@ vive en el informe; acá el resumen para no tener que reabrirlo:
   "Consultar precio". La leyenda (dólar BNA, tipo vendedor, cierre del día
   anterior a la fecha de facturación) va una sola vez en el pie del sitio y
   en Términos. El JSON-LD de producto incluye `Offer` (sin IVA). El costo
-  nunca se publica. Pendiente: cargar el coeficiente de IVA por producto.
+  nunca se publica. **Corrección (dic. 2026):** del Excel, `precio_valor1` es el
+  precio de venta SIN IVA y `precio_valor2` el precio CON IVA (antes se había
+  cargado valor1 como costo y valor2 como precio, lo que duplicaba el IVA).
+  Recargados 140 productos: `price` = valor1, `cost_price` = null (el costo
+  real no se conoce) y `vat_coefficient` = valor2/valor1 (1,105 en 42, 1,21
+  en 99). Sin coeficiente por no coincidir con ninguna alícuota: SKU 4004,
+  4030, 4099 (y 4091, valor 1,109).
 
 - **Legibilidad del naranja sobre fondos oscuros (30/11/2026):** la clase
   `.eyebrow` (`app/globals.css`) estaba fuera de `@layer`, así que su color

@@ -132,8 +132,8 @@ IVA)**, **Coeficiente de IVA** (1,21 = IVA 21 %; 1,105 = IVA 10,5 %; vacío =
 sin definir), **Costo** y, calculado en vivo, el **Precio con IVA**. Los
 importes aceptan coma o punto decimal (`1867,45` o `1867.45`). La lista de
 Productos muestra una columna **Precio** que se puede ordenar. Los datos
-originales vinieron del Excel (`precio_valor1` = costo, `precio_valor2` =
-precio de lista). **El precio de lista se muestra en el sitio como "USD X + IVA"** (con la leyenda del dólar BNA en el pie); el costo y el coeficiente nunca se publican, y un producto sin precio dice "Consultar precio". El
+originales vinieron del Excel (`precio_valor1` = precio sin IVA, `precio_valor2` =
+precio con IVA incluido; el sitio usa el primero). **El precio de lista se muestra en el sitio como "USD X + IVA"** (con la leyenda del dólar BNA en el pie); el costo y el coeficiente nunca se publican, y un producto sin precio dice "Consultar precio". El
 stock sí: cambiá **Disponibilidad** en el producto cuando algo se agota.
 
 ### Cómo escribir las especificaciones
