@@ -535,6 +535,11 @@ vive en el informe; acá el resumen para no tener que reabrirlo:
   Registro de decisiones y dudas de la carga: `docs/LOG-2026-08-28-carga-nocturna.md`.
 
 **Pendiente — P1:**
+- Cargar el stock de los artículos (todos vacíos: el sitio muestra "Consultar
+  stock"). El usuario lo carga desde el panel o entrega un Excel actualizado
+  con SKU y cantidad; no usar las cantidades de `tcb-280826.xlsx`.
+- Probar en el panel publicado las pantallas de Categorías padre (marcar,
+  principal, alta rápida, borrar) y el campo Stock: no se probaron con sesión.
 - ~~`Offer` en el JSON-LD de producto~~ — hecho (precios públicos en USD + IVA).
   Pendiente: revisar precio del cabezal ZT420 (USD 1.270,50, parece alto) y
   corregir el IVA de los SKU 4004, 4030, 4091 y 4099 (el Excel no coincide

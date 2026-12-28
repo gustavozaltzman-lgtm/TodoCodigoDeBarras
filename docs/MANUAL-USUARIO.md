@@ -141,7 +141,7 @@ producto, el panel avisa), **Moneda** (USD o ARS), **Precio de lista (sin
 IVA)**, **Coeficiente de IVA** (1,21 = IVA 21 %; 1,105 = IVA 10,5 %; vacío =
 sin definir), **Costo** y, calculado en vivo, el **Precio con IVA**. Los
 importes aceptan coma o punto decimal (`1867,45` o `1867.45`). La lista de
-Productos muestra una columna **Precio** que se puede ordenar. Los datos
+Productos muestra las columnas **Precio** y **Stock**, que se pueden ordenar. Los datos
 originales vinieron del Excel (`precio_valor1` = precio sin IVA, `precio_valor2` =
 precio con IVA incluido; el sitio usa el primero). **El precio de lista se muestra en el sitio como "USD X + IVA"** (con la leyenda del dólar BNA en el pie); el costo y el coeficiente nunca se publican, y un producto sin precio dice "Consultar precio". El
 stock se carga en **Stock (cantidad)** (ver arriba).
@@ -169,7 +169,7 @@ en milímetros y con unidad.
 
 ### Ordenar las tablas
 
-En Productos, Marcas, Categorías y Consultas podés ordenar haciendo clic en
+En Productos, Marcas, Categorías padre y Consultas podés ordenar haciendo clic en
 el **título de cada columna**. Un clic ordena de menor a mayor (A-Z, o de
 más viejo a más nuevo), otro clic invierte el orden, y una flecha (▲ o ▼)
 marca la columna activa. En Consultas la fecha arranca de más nueva a más
