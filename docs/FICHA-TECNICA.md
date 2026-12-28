@@ -24,16 +24,16 @@ necesidad técnica todavía — ver `ROADMAP.md`).
 
 ### Notas de catálogo
 
+- **Categorías de un solo nivel ("categorías padre"), muchas a muchas.** La
+  tabla `product_categories` dice en qué categorías está cada producto;
+  `products.category_id` es la **principal** (ruta de navegación, JSON-LD,
+  "también puede interesarte") y también figura en la tabla. Toda consulta por
+  categoría usa `inCategories()` (`features/products/queries.ts`).
+  `categories.parent_id` quedó sin uso. `categories.show_in_menu` decide qué
+  aparece en Home, pie y catálogo. La página de cada categoría enlaza las
+  que comparten productos con ella (`getRelatedCategories`).
 - **Categorías con 0 productos publicados no se muestran en la navegación
-  pública** (`features/categories/queries.ts` — `getPublishedTopCategories`,
-  `getPublishedSubcategories`, `getAllPublishedCategorySlugs`). Para una
-  categoría top-level esto cuenta productos propios + de sus subcategorías,
-  así una categoría "contenedora" sigue apareciendo si alguna hija tiene
-  stock. La categoría sigue siendo accesible por URL directa, solo no se
-  linkea desde ningún lado.
-- **`getCatalogProducts` filtra por categoría + sus subcategorías**, no por
-  igualdad exacta de slug — los productos siempre cuelgan de una
-  subcategoría, nunca de la categoría top-level directamente.
+  pública** ni en el sitemap; siguen accesibles por URL directa.
 - **Redirects 301** en `next.config.ts` (`redirects()`) para slugs de
   categoría que cambiaron de nombre — necesario cada vez que se renombra
   una categoría existente, para no romper links compartidos ni duplicar
@@ -157,7 +157,8 @@ Tablas principales:
 
 - **`users`** — admins del panel (`email`, `password_hash`, `role`)
 - **`brands`** — marcas (con `status` de publicación)
-- **`categories`** — categorías/subcategorías (auto-referenciada por `parent_id`)
+- **`categories`** — categorías padre (un nivel; `show_in_menu`)
+- **`product_categories`** — relación producto ↔ categorías (muchas a muchas)
 - **`products`** — productos, con `sku` (único), `mpn`, `price` (precio
   de lista SIN IVA, se muestra como "USD X + IVA"), `vat_coefficient`
   (1,21 / 1,105, interno), `cost_price` (interno, hoy vacío) y `currency`

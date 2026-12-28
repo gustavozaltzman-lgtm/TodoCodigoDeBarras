@@ -50,19 +50,27 @@ o compartido.
 Campos: Nombre, Slug, URL del logo (opcional), Descripción, Estado, Orden
 (número — menor = aparece primero en las listas).
 
-## Categorías
+## Categorías padre
 
-`/admin/categorias` → **+ Nueva categoría**
+`/admin/categorias` → **+ Nueva categoría padre**
 
-Campos: Nombre, Slug, Categoría padre (opcional — dejalo vacío para que
-sea una categoría de primer nivel, o elegí una para que sea subcategoría),
-Descripción, Imagen, Estado, Orden, SEO Title, SEO Description.
+Son de un solo nivel (ya no hay subcategorías) y **un producto puede estar en
+varias**. Campos: Nombre, Slug, Descripción, Imagen, Estado, Orden,
+**Mostrar en el menú** (Home, pie de página y catálogo), SEO Title y SEO
+Description. Se pueden editar y borrar desde la lista; al borrar una, los
+productos no se borran.
 
-Hoy el catálogo tiene 6 categorías de primer nivel: **Impresión** (con
-subcategorías Escritorio, Industriales, Tarjetas e Impresoras RFID),
-**Movilidad**, **Captura de Datos**, **RFID**, **Consumibles** (con
-subcategorías Ribbons, Etiquetas, Etiquetas RFID y Repuestos y Accesorios)
-e **Identificación / Biometría**.
+**En la ficha del producto** se marcan las que correspondan. Una es la
+**Principal** (la primera que marcás, o la que elijas con "Hacer principal"):
+es la que aparece en la ruta de navegación de la ficha. En impresoras, dejá
+como principal la del tipo (Escritorio, Industriales, etc.). Con **Agregar
+categoría padre** creás una nueva sin salir de la ficha (queda publicada,
+visible en el menú y marcada); guardá el producto para que quede asignada.
+
+Las que antes eran subcategorías (Escritorio, Industriales, Tarjetas,
+Impresoras RFID, Ribbons, Etiquetas, Etiquetas RFID y Repuestos y
+Accesorios) ahora son categorías padre que no se muestran en el menú. Cada
+producto quedó en la suya y en la que la contenía.
 
 > ⚠️ **Una categoría "Publicada" sin productos publicados no se muestra en
 > el sitio** (ni en Home, ni en el menú, ni en las pills de categorías del
@@ -78,7 +86,7 @@ e **Identificación / Biometría**.
 `/admin/productos` → **+ Nuevo producto**
 
 ### Datos básicos
-Nombre, Slug, Marca, Categoría, Modelo, **MPN** (número de parte del
+Nombre, Slug, Marca, Categorías padre, Modelo, **MPN** (número de parte del
 fabricante — útil para que Google identifique el producto exacto),
 Descripción corta (se usa en las tarjetas de listado), Descripción
 completa.

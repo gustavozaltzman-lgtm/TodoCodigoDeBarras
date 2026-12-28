@@ -57,6 +57,8 @@ export async function getAllProductsAdmin(filters: AdminProductFilters) {
         currency: products.currency,
         brandName: brands.name,
         categoryName: categories.name,
+        extraCategories: sql<number>`(select greatest(count(*) - 1, 0)::int
+          from product_categories pc where pc.product_id = "products"."id")`,
         createdAt: products.createdAt,
       })
       .from(products)
@@ -81,6 +83,7 @@ export async function getProductForEdit(id: number) {
   return db.query.products.findFirst({
     where: eq(products.id, id),
     with: {
+      categoryLinks: { columns: { categoryId: true } },
       images: { orderBy: (image, { asc: ascOrder }) => [ascOrder(image.sortOrder)] },
       specifications: {
         orderBy: (spec, { asc: ascOrder }) => [ascOrder(spec.sortOrder)],

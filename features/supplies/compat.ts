@@ -2,12 +2,11 @@ import { and, eq, inArray } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import {
   brands,
-  categories,
   productImages,
   productSpecifications,
   products,
 } from "@/lib/db/schema";
-import { resolveCategoryIds } from "@/features/products/queries";
+import { inCategories } from "@/features/products/queries";
 
 // Selector de insumos por impresora.
 //
@@ -209,12 +208,21 @@ async function loadImages(ids: number[]) {
 
 // Impresoras publicadas con medidas utilizables en su ficha.
 export async function getPrinterOptions(): Promise<PrinterOption[]> {
-  const categoryIds = await resolveCategoryIds("impresion");
-  if (!categoryIds) return [];
   const rows = await db
     .select({ id: products.id, slug: products.slug, name: products.name })
     .from(products)
-    .where(and(eq(products.status, "published"), inArray(products.categoryId, categoryIds)))
+    .where(
+      and(
+        eq(products.status, "published"),
+        inCategories([
+          "impresion",
+          "impresoras-escritorio",
+          "impresoras-industriales",
+          "impresoras-tarjetas",
+          "impresoras-rfid",
+        ])
+      )
+    )
     .orderBy(products.name);
 
   const ids = rows.map((r) => r.id);
@@ -232,12 +240,6 @@ export async function getPrinterOptions(): Promise<PrinterOption[]> {
 }
 
 async function loadSupplies(categorySlug: "ribbons" | "etiquetas") {
-  const [category] = await db
-    .select({ id: categories.id })
-    .from(categories)
-    .where(eq(categories.slug, categorySlug))
-    .limit(1);
-  if (!category) return [];
   return db
     .select({
       id: products.id,
@@ -248,7 +250,7 @@ async function loadSupplies(categorySlug: "ribbons" | "etiquetas") {
     })
     .from(products)
     .leftJoin(brands, eq(products.brandId, brands.id))
-    .where(and(eq(products.status, "published"), eq(products.categoryId, category.id)))
+    .where(and(eq(products.status, "published"), inCategories([categorySlug])))
     .orderBy(products.name);
 }
 

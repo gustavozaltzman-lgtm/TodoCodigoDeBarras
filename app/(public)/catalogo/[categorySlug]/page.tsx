@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   getCategoryBySlug,
-  getPublishedSubcategories,
+  getRelatedCategories,
 } from "@/features/categories/queries";
 import { getCatalogProducts, type CatalogSort } from "@/features/products/queries";
 import {
@@ -64,9 +64,9 @@ export default async function CategoryPage({
     if (sp[key]) selectedFacets[key] = sp[key]!;
   }
 
-  const [subcategories, { items, page: currentPage, totalPages, total }, brands, facets] =
+  const [relatedCategories, { items, page: currentPage, totalPages, total }, brands, facets] =
     await Promise.all([
-      getPublishedSubcategories(category.id),
+      getRelatedCategories(category.id),
       getCatalogProducts({
         categorySlug,
         search: sp.q,
@@ -150,9 +150,9 @@ export default async function CategoryPage({
         </Link>
       )}
 
-      {subcategories.length > 0 && (
+      {relatedCategories.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2">
-          {subcategories.map((sub) => (
+          {relatedCategories.map((sub) => (
             <Link
               key={sub.id}
               href={`/catalogo/${sub.slug}`}

@@ -1,15 +1,12 @@
 import { CategoryForm } from "@/components/admin/category-form";
 import { createCategoryAction } from "@/features/categories/actions";
-import { getTopLevelCategories } from "@/features/categories/admin-queries";
 
-export default async function NewCategoryPage() {
-  const parentOptions = await getTopLevelCategories();
-
+export default function NewCategoryPage() {
   return (
     <div>
-      <h1 className="text-xl font-semibold text-primary">Nueva categoría</h1>
+      <h1 className="text-xl font-semibold text-primary">Nueva categoría padre</h1>
       <div className="mt-6">
-        <CategoryForm action={createCategoryAction} parentOptions={parentOptions} />
+        <CategoryForm action={createCategoryAction} />
       </div>
     </div>
   );

@@ -57,6 +57,13 @@
       "when": 1796837149180,
       "tag": "0007_modern_silver_fox",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798490817269,
+      "tag": "0008_absent_reavers",
+      "breakpoints": true
     }
   ]
 }

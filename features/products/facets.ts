@@ -1,7 +1,7 @@
-import { and, eq, inArray, sql, type SQL } from "drizzle-orm";
+import { and, eq, sql, type SQL } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { products } from "@/lib/db/schema";
-import { resolveCategoryIds } from "./queries";
+import { inCategories } from "./queries";
 
 // Filtros tecnicos por categoria. Cada opcion es una condicion sobre las
 // especificaciones reales ya cargadas (product_specifications) o el nombre.
@@ -144,8 +144,6 @@ export type FacetWithCounts = {
 export async function getFacetsWithCounts(categorySlug: string): Promise<FacetWithCounts[]> {
   const definitions = getFacetDefinitions(categorySlug);
   if (definitions.length === 0) return [];
-  const categoryIds = await resolveCategoryIds(categorySlug);
-  if (!categoryIds) return [];
 
   const flat = definitions.flatMap((facet) =>
     facet.options.map((option) => ({ facet, option }))
@@ -157,7 +155,7 @@ export async function getFacetsWithCounts(categorySlug: string): Promise<FacetWi
       Object.fromEntries(columns.map((c, i) => [`c${i}`, c])) as Record<string, SQL<number>>
     )
     .from(products)
-    .where(and(eq(products.status, "published"), inArray(products.categoryId, categoryIds)));
+    .where(and(eq(products.status, "published"), inCategories([categorySlug])));
 
   return definitions
     .map((facet) => ({

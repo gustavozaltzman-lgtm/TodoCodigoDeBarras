@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import { slugify } from "@/lib/slugify";
 import { inputClass, labelClass, primaryButtonClass } from "./form-styles";
+import { CategoryPicker } from "./category-picker";
 import type { ProductFormState } from "@/features/products/actions";
 
 const initialState: ProductFormState = { error: null };
@@ -12,6 +13,7 @@ type Product = {
   slug: string;
   brandId: number | null;
   categoryId: number | null;
+  categoryLinks: { categoryId: number }[];
   model: string | null;
   mpn: string | null;
   sku: string | null;
@@ -118,25 +120,13 @@ export function ProductForm({
             ))}
           </select>
         </div>
-        <div className="space-y-1">
-          <label htmlFor="categoryId" className={labelClass}>
-            Categoría
-          </label>
-          <select
-            id="categoryId"
-            name="categoryId"
-            defaultValue={product?.categoryId ?? ""}
-            className={`${inputClass} cursor-pointer`}
-          >
-            <option value="">Sin categoría</option>
-            {categories.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.name}
-              </option>
-            ))}
-          </select>
-        </div>
       </div>
+
+      <CategoryPicker
+        categories={categories}
+        principalId={product?.categoryId ?? null}
+        selectedIds={product?.categoryLinks.map((l) => l.categoryId) ?? []}
+      />
 
       <div className="grid grid-cols-2 gap-4">
         <div className="space-y-1">

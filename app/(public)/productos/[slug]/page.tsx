@@ -91,6 +91,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     await getProductRelationGroups(product.id, product.categoryId);
 
   const hasCompat = complements.length > 0 || fitsWith.length > 0;
+  // La categoria principal de una impresora es la de su tipo (impresoras-*).
   const isPrinter = (product.category?.slug ?? "").startsWith("impresoras-");
   const showSupplyFinder = isPrinter && hasUsableData(parseConstraints(product.specifications));
   const tabs = [

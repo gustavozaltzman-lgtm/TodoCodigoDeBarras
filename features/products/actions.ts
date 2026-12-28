@@ -5,6 +5,7 @@ import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db/client";
 import {
+  productCategories,
   productDocuments,
   productImages,
   productRelationships,
@@ -27,7 +28,7 @@ function parseProductForm(formData: FormData) {
     name: formData.get("name"),
     slug: formData.get("slug"),
     brandId: formData.get("brandId") || undefined,
-    categoryId: formData.get("categoryId") || undefined,
+    categoryIds: formData.getAll("categoryIds"),
     model: formData.get("model") || undefined,
     mpn: formData.get("mpn") || undefined,
     sku: (formData.get("sku") as string | null)?.trim() || null,
@@ -56,6 +57,23 @@ function friendlyDbError(error: unknown): string {
   return "No se pudo guardar el producto. Intentá de nuevo.";
 }
 
+// Reemplaza las categorias del producto (borrar + insertar en un solo batch).
+async function saveProductCategories(productId: number, categoryIds: number[]) {
+  const clear = db
+    .delete(productCategories)
+    .where(eq(productCategories.productId, productId));
+  if (categoryIds.length === 0) {
+    await clear;
+    return;
+  }
+  await db.batch([
+    clear,
+    db
+      .insert(productCategories)
+      .values([...new Set(categoryIds)].map((categoryId) => ({ productId, categoryId }))),
+  ]);
+}
+
 export async function createProductAction(
   _prevState: ProductFormState,
   formData: FormData
@@ -67,17 +85,20 @@ export async function createProductAction(
     return { error: parsed.error.issues[0]?.message ?? "Datos invalidos" };
   }
 
+  const { categoryIds, ...data } = parsed.data;
+
   let created;
   try {
     [created] = await db
       .insert(products)
       .values({
-        ...parsed.data,
-        brandId: parsed.data.brandId ?? null,
-        categoryId: parsed.data.categoryId ?? null,
+        ...data,
+        brandId: data.brandId ?? null,
+        categoryId: categoryIds[0] ?? null,
         publishedAt: parsed.data.status === "published" ? new Date() : null,
       })
       .returning();
+    await saveProductCategories(created.id, categoryIds);
   } catch (error) {
     return { error: friendlyDbError(error) };
   }
@@ -100,16 +121,19 @@ export async function updateProductAction(
     return { error: parsed.error.issues[0]?.message ?? "Datos invalidos" };
   }
 
+  const { categoryIds, ...data } = parsed.data;
+
   try {
     await db
       .update(products)
       .set({
-        ...parsed.data,
-        brandId: parsed.data.brandId ?? null,
-        categoryId: parsed.data.categoryId ?? null,
+        ...data,
+        brandId: data.brandId ?? null,
+        categoryId: categoryIds[0] ?? null,
         updatedAt: new Date(),
       })
       .where(eq(products.id, id));
+    await saveProductCategories(id, categoryIds);
   } catch (error) {
     return { error: friendlyDbError(error) };
   }

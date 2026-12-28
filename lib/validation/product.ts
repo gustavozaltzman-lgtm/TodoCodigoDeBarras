@@ -28,7 +28,8 @@ export const productSchema = z.object({
   name: z.string().trim().min(2, "Ingresa un nombre"),
   slug: z.string().trim().min(2, "Ingresa un slug"),
   brandId: z.coerce.number().int().positive().optional(),
-  categoryId: z.coerce.number().int().positive().optional(),
+  // La primera es la principal. Vacio = sin categoria.
+  categoryIds: z.array(z.coerce.number().int().positive()).default([]),
   model: z.string().trim().optional(),
   mpn: z.string().trim().optional(),
   // Codigo y precio. Vacio = null (borra el dato). Los numeros aceptan coma.

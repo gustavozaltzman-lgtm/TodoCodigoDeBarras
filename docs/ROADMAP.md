@@ -433,6 +433,15 @@ vive en el informe; acá el resumen para no tener que reabrirlo:
   en 99). Sin coeficiente por no coincidir con ninguna alícuota: SKU 4004,
   4030, 4099 (y 4091, valor 1,109).
 
+- **Categorías padre (dic. 2026, pedido del usuario):** las categorías pasan
+  a un solo nivel y cada producto puede estar en varias (tabla
+  `product_categories`, columna `categories.show_in_menu`, migración
+  `drizzle/0008_absent_reavers.sql` aplicada en Neon, solo agrega). Las 8 ex
+  subcategorías son categorías padre fuera del menú. ABM en
+  `/admin/categorias` y alta rápida desde la ficha del producto
+  (`components/admin/category-picker.tsx`). Las notas de este documento que
+  hablan de subcategorías quedaron como historia.
+
 - **Legibilidad del naranja sobre fondos oscuros (30/11/2026):** la clase
   `.eyebrow` (`app/globals.css`) estaba fuera de `@layer`, así que su color
   (`--color-accent`, naranja oscuro) pisaba a las utilidades de Tailwind

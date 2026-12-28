@@ -10,7 +10,7 @@ import { primaryButtonClass } from "@/components/admin/form-styles";
 import { SortableTh } from "@/components/admin/sortable-th";
 import { nextDir, parseSort, sortRows } from "@/lib/admin-sort";
 
-const COLUMNS = ["name", "parent", "status", "order"] as const;
+const COLUMNS = ["name", "menu", "status", "order"] as const;
 
 export default async function AdminCategoriesPage({
   searchParams,
@@ -20,12 +20,11 @@ export default async function AdminCategoriesPage({
   const sp = await searchParams;
   const { sort, dir } = parseSort(sp, COLUMNS);
   const all = await getAllCategories();
-  const byId = new Map(all.map((c) => [c.id, c]));
   const categories = sortRows(
     all,
     {
       name: (c) => c.name,
-      parent: (c) => (c.parentId ? byId.get(c.parentId)?.name : null),
+      menu: (c) => (c.showInMenu ? 0 : 1),
       status: (c) => c.status,
       order: (c) => c.sortOrder,
     },
@@ -40,9 +39,9 @@ export default async function AdminCategoriesPage({
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-primary">Categorías</h1>
+        <h1 className="text-xl font-semibold text-primary">Categorías padre</h1>
         <Link href="/admin/categorias/nueva" className={primaryButtonClass}>
-          Nueva categoría
+          Nueva categoría padre
         </Link>
       </div>
 
@@ -51,7 +50,7 @@ export default async function AdminCategoriesPage({
           <thead className="bg-muted text-left text-secondary">
             <tr>
               <SortableTh label="Nombre" {...th("name")} />
-              <SortableTh label="Categoría padre" {...th("parent")} />
+              <SortableTh label="En el menú" {...th("menu")} />
               <SortableTh label="Estado" {...th("status")} />
               <SortableTh label="Orden" {...th("order")} />
               <th className="px-4 py-2 text-right">Acciones</th>
@@ -61,11 +60,10 @@ export default async function AdminCategoriesPage({
             {categories.map((category) => (
               <tr key={category.id} className="border-t border-border">
                 <td className="px-4 py-2 font-medium text-primary">
-                  {category.parentId && <span className="text-secondary">— </span>}
                   {category.name}
                 </td>
                 <td className="px-4 py-2 text-secondary">
-                  {category.parentId ? byId.get(category.parentId)?.name ?? "—" : "—"}
+                  {category.showInMenu ? "Sí" : "—"}
                 </td>
                 <td className="px-4 py-2">
                   <StatusSelectForm
@@ -91,7 +89,7 @@ export default async function AdminCategoriesPage({
             {categories.length === 0 && (
               <tr>
                 <td colSpan={5} className="px-4 py-8 text-center text-secondary">
-                  No hay categorías cargadas todavía.
+                  No hay categorías padre cargadas todavía.
                 </td>
               </tr>
             )}

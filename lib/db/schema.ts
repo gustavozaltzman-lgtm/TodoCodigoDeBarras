@@ -10,6 +10,7 @@ import {
   pgEnum,
   index,
   uniqueIndex,
+  primaryKey,
 } from "drizzle-orm/pg-core";
 import { relations } from "drizzle-orm";
 
@@ -104,11 +105,15 @@ export const categories = pgTable(
     id: serial("id").primaryKey(),
     name: varchar("name", { length: 255 }).notNull(),
     slug: varchar("slug", { length: 255 }).notNull().unique(),
+    // Sin uso desde que las categorias son de un solo nivel ("categorias
+    // padre"); se conserva para no borrar datos.
     parentId: integer("parent_id"),
     description: text("description"),
     imageUrl: text("image_url"),
     status: publicationStatus("status").notNull().default("draft"),
     sortOrder: integer("sort_order").notNull().default(0),
+    // Aparece en la Home, el pie y las pastillas del catalogo.
+    showInMenu: boolean("show_in_menu").notNull().default(false),
     seoTitle: varchar("seo_title", { length: 255 }),
     seoDescription: text("seo_description"),
     createdAt: timestamp("created_at").notNull().defaultNow(),
@@ -267,6 +272,25 @@ export const inquiries = pgTable(
 );
 
 // ---------- relations ----------
+// ---------- product <-> categorias (muchas a muchas) ----------
+// products.category_id sigue siendo la categoria PRINCIPAL (ruta de navegacion
+// de la ficha) y tambien figura aca.
+export const productCategories = pgTable(
+  "product_categories",
+  {
+    productId: integer("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+    categoryId: integer("category_id")
+      .notNull()
+      .references(() => categories.id, { onDelete: "cascade" }),
+  },
+  (table) => [
+    primaryKey({ columns: [table.productId, table.categoryId] }),
+    index("product_categories_category_idx").on(table.categoryId),
+  ]
+);
+
 export const brandsRelations = relations(brands, ({ many }) => ({
   products: many(products),
 }));
@@ -290,6 +314,7 @@ export const productsRelations = relations(products, ({ one, many }) => ({
     fields: [products.categoryId],
     references: [categories.id],
   }),
+  categoryLinks: many(productCategories),
   images: many(productImages),
   specifications: many(productSpecifications),
   documents: many(productDocuments),
@@ -345,3 +370,14 @@ export const productRelationshipsRelations = relations(
     }),
   })
 );
+
+export const productCategoriesRelations = relations(productCategories, ({ one }) => ({
+  product: one(products, {
+    fields: [productCategories.productId],
+    references: [products.id],
+  }),
+  category: one(categories, {
+    fields: [productCategories.categoryId],
+    references: [categories.id],
+  }),
+}));

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const NAV_LINKS = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/productos", label: "Productos" },
-  { href: "/admin/categorias", label: "Categorías" },
+  { href: "/admin/categorias", label: "Categorías padre" },
   { href: "/admin/marcas", label: "Marcas" },
   { href: "/admin/consultas", label: "Consultas" },
 ];

@@ -21,7 +21,7 @@ export default async function AdminDashboardPage() {
 
   const cards = [
     { label: "Productos", value: counts.products, href: "/admin/productos" },
-    { label: "Categorías", value: counts.categories, href: "/admin/categorias" },
+    { label: "Categorías padre", value: counts.categories, href: "/admin/categorias" },
     { label: "Marcas", value: counts.brands, href: "/admin/marcas" },
     { label: "Consultas nuevas", value: counts.newInquiries, href: "/admin/consultas" },
   ];

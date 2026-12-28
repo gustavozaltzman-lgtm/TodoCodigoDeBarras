@@ -11,24 +11,20 @@ type Category = {
   id: number;
   name: string;
   slug: string;
-  parentId: number | null;
   description: string | null;
   imageUrl: string | null;
   status: "draft" | "published" | "hidden" | "archived";
   sortOrder: number;
+  showInMenu: boolean;
   seoTitle: string | null;
   seoDescription: string | null;
 };
 
-type ParentOption = { id: number; name: string };
-
 export function CategoryForm({
   category,
-  parentOptions,
   action,
 }: {
   category?: Category;
-  parentOptions: ParentOption[];
   action: (
     prevState: CategoryFormState,
     formData: FormData
@@ -37,8 +33,6 @@ export function CategoryForm({
   const [state, formAction, pending] = useActionState(action, initialState);
   const [slug, setSlug] = useState(category?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(Boolean(category));
-
-  const availableParents = parentOptions.filter((p) => p.id !== category?.id);
 
   return (
     <form action={formAction} className="max-w-xl space-y-4">
@@ -73,25 +67,6 @@ export function CategoryForm({
           }}
           className={inputClass}
         />
-      </div>
-
-      <div className="space-y-1">
-        <label htmlFor="parentId" className={labelClass}>
-          Categoría padre
-        </label>
-        <select
-          id="parentId"
-          name="parentId"
-          defaultValue={category?.parentId ?? ""}
-          className={`${inputClass} cursor-pointer`}
-        >
-          <option value="">Ninguna (categoría principal)</option>
-          {availableParents.map((parent) => (
-            <option key={parent.id} value={parent.id}>
-              {parent.name}
-            </option>
-          ))}
-        </select>
       </div>
 
       <div className="space-y-1">
@@ -149,6 +124,16 @@ export function CategoryForm({
           />
         </div>
       </div>
+
+      <label className="flex cursor-pointer items-center gap-2 text-sm text-secondary">
+        <input
+          type="checkbox"
+          name="showInMenu"
+          defaultChecked={category?.showInMenu ?? true}
+          className="cursor-pointer"
+        />
+        Mostrar en el menú (Home, pie de página y catálogo)
+      </label>
 
       <div className="space-y-1">
         <label htmlFor="seoTitle" className={labelClass}>

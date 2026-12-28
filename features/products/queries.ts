@@ -4,6 +4,7 @@ import { db } from "@/lib/db/client";
 import {
   brands,
   categories,
+  productCategories,
   productDocuments,
   productImages,
   productRelationships,
@@ -82,20 +83,17 @@ export function searchCondition(term: string): SQL | undefined {
   );
 }
 
-// Una categoria top-level (ej. "Impresion") no tiene productos asignados
-// directamente: los productos cuelgan de sus subcategorias (ej.
-// "Industriales"). Devuelve la categoria pedida + sus hijas directas.
-export async function resolveCategoryIds(slug: string): Promise<number[] | null> {
-  const category = await db.query.categories.findFirst({
-    where: eq(categories.slug, slug),
-    columns: { id: true },
-  });
-  if (!category) return null;
-  const children = await db
-    .select({ id: categories.id })
-    .from(categories)
-    .where(eq(categories.parentId, category.id));
-  return [category.id, ...children.map((c) => c.id)];
+// Condicion "el producto pertenece a alguna de estas categorias" (un producto
+// puede estar en varias, ver product_categories).
+export function inCategories(slugs: string[]): SQL {
+  return inArray(
+    products.id,
+    db
+      .select({ id: productCategories.productId })
+      .from(productCategories)
+      .innerJoin(categories, eq(productCategories.categoryId, categories.id))
+      .where(inArray(categories.slug, slugs))
+  );
 }
 
 export async function getCatalogProducts(filters: CatalogFilters) {
@@ -110,8 +108,7 @@ export async function getCatalogProducts(filters: CatalogFilters) {
   }
 
   if (filters.categorySlug) {
-    const categoryIds = await resolveCategoryIds(filters.categorySlug);
-    conditions.push(categoryIds ? inArray(products.categoryId, categoryIds) : sql`false`);
+    conditions.push(inCategories([filters.categorySlug]));
   }
 
   if (filters.extraConditions) conditions.push(...filters.extraConditions);
@@ -246,7 +243,18 @@ export async function getProductRelationGroups(
       ? db
           .select({ id: products.id })
           .from(products)
-          .where(and(eq(products.status, "published"), eq(products.categoryId, categoryId)))
+          .where(
+            and(
+              eq(products.status, "published"),
+              inArray(
+                products.id,
+                db
+                  .select({ id: productCategories.productId })
+                  .from(productCategories)
+                  .where(eq(productCategories.categoryId, categoryId))
+              )
+            )
+          )
           .orderBy(asc(products.sortOrder), asc(products.name))
           .limit(8)
       : Promise.resolve([] as { id: number }[]);
