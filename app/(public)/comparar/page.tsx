@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getProductBySlug } from "@/features/products/queries";
-import { AvailabilityBadge } from "@/components/catalog/availability-badge";
+import { StockBadge } from "@/components/catalog/stock-badge";
+import { hasStock } from "@/lib/stock";
 
 // Pagina de uso (depende de la seleccion de cada visitante): no se indexa.
 export const metadata: Metadata = {
@@ -104,7 +105,7 @@ export default async function CompararPage({ searchParams }: ComparePageProps) {
                     </span>
                   </Link>
                   <span className="mt-2 block">
-                    <AvailabilityBadge availability={item.availability} />
+                    <StockBadge inStock={hasStock(item.stock)} />
                   </span>
                   <span className="mt-3 flex flex-wrap gap-2">
                     <Link

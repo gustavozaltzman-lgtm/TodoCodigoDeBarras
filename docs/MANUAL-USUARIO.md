@@ -91,9 +91,11 @@ fabricante — útil para que Google identifique el producto exacto),
 Descripción corta (se usa en las tarjetas de listado), Descripción
 completa.
 
-### Condición y disponibilidad
+### Condición y stock
 - **Condición:** Nuevo / Reacondicionado / Usado.
-- **Disponibilidad:** En stock / Sin stock / A pedido / Discontinuado.
+- **Stock (cantidad):** número interno. Con **1 o más** el sitio dice "En
+  stock"; con **0, negativo o vacío** dice "Consultar stock". La cantidad no
+  se publica. No se descuenta sola: actualizala cuando cambie.
 
 ### Estado, orden y destacado
 Igual que en marcas/categorías, más el check **"Producto destacado"** —
@@ -142,7 +144,7 @@ importes aceptan coma o punto decimal (`1867,45` o `1867.45`). La lista de
 Productos muestra una columna **Precio** que se puede ordenar. Los datos
 originales vinieron del Excel (`precio_valor1` = precio sin IVA, `precio_valor2` =
 precio con IVA incluido; el sitio usa el primero). **El precio de lista se muestra en el sitio como "USD X + IVA"** (con la leyenda del dólar BNA en el pie); el costo y el coeficiente nunca se publican, y un producto sin precio dice "Consultar precio". El
-stock sí: cambiá **Disponibilidad** en el producto cuando algo se agota.
+stock se carga en **Stock (cantidad)** (ver arriba).
 
 ### Cómo escribir las especificaciones
 

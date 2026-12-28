@@ -442,6 +442,13 @@ vive en el informe; acá el resumen para no tener que reabrirlo:
   (`components/admin/category-picker.tsx`). Las notas de este documento que
   hablan de subcategorías quedaron como historia.
 
+- **Stock en lugar de disponibilidad (dic. 2026, pedido del usuario):**
+  columna `products.stock` (migración `drizzle/0009_dry_lockheed.sql`, aplicada
+  en Neon). El sitio muestra "En stock" (>= 1) o "Consultar stock" (0,
+  negativo o vacío), nunca la cantidad (`lib/stock.ts`,
+  `components/catalog/stock-badge.tsx`). `availability` queda sin uso. Los
+  stocks arrancan vacíos: no se cargan del Excel.
+
 - **Legibilidad del naranja sobre fondos oscuros (30/11/2026):** la clase
   `.eyebrow` (`app/globals.css`) estaba fuera de `@layer`, así que su color
   (`--color-accent`, naranja oscuro) pisaba a las utilidades de Tailwind

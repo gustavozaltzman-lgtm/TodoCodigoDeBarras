@@ -203,7 +203,7 @@ export default async function CategoryPage({
               brandName={product.brandName}
               imageUrl={product.image?.url}
               imageAlt={product.image?.alt}
-              availability={product.availability}
+              inStock={product.inStock}
               price={product.price}
               currency={product.currency}
               priority={index === 0}

@@ -144,6 +144,10 @@ export const products = pgTable(
     // 1.105 = 10,5 %). Null = sin definir. Solo uso interno por ahora.
     vatCoefficient: numeric("vat_coefficient", { precision: 5, scale: 3 }),
     condition: productCondition("condition").notNull().default("new"),
+    // Cantidad en stock (interna, nunca se publica). >= 1 = "En stock";
+    // 0, negativa o null = "Consultar stock".
+    stock: integer("stock"),
+    // Sin uso: lo reemplazo "stock". Se conserva para no borrar datos.
     availability: productAvailability("availability")
       .notNull()
       .default("in_stock"),

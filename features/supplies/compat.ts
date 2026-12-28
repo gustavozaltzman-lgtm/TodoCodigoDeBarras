@@ -7,6 +7,7 @@ import {
   products,
 } from "@/lib/db/schema";
 import { inCategories } from "@/features/products/queries";
+import { hasStock } from "@/lib/stock";
 
 // Selector de insumos por impresora.
 //
@@ -35,7 +36,7 @@ export type SupplyCard = {
   brandName: string | null;
   imageUrl: string | null;
   imageAlt: string | null;
-  availability: "in_stock" | "out_of_stock" | "preorder" | "discontinued";
+  inStock: boolean;
   checks: Check[];
 };
 
@@ -245,7 +246,7 @@ async function loadSupplies(categorySlug: "ribbons" | "etiquetas") {
       id: products.id,
       slug: products.slug,
       name: products.name,
-      availability: products.availability,
+      stock: products.stock,
       brandName: brands.name,
     })
     .from(products)
@@ -281,7 +282,7 @@ export async function getSupplyMatches(constraints: Constraints): Promise<Supply
         brandName: r.brandName,
         imageUrl: images.get(r.id)?.url ?? null,
         imageAlt: images.get(r.id)?.alt ?? null,
-        availability: r.availability,
+        inStock: hasStock(r.stock),
         checks,
       };
       if (checks.length === 0) out.unverified.push(card);

@@ -1,10 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AvailabilityBadge } from "./availability-badge";
+import { StockBadge } from "./stock-badge";
 import { CompareToggle } from "./compare-toggle";
 import { ProductPrice } from "./product-price";
-
-type Availability = "in_stock" | "out_of_stock" | "preorder" | "discontinued";
 
 type ProductCardProps = {
   slug: string;
@@ -12,7 +10,7 @@ type ProductCardProps = {
   brandName?: string | null;
   imageUrl?: string | null;
   imageAlt?: string | null;
-  availability?: Availability | null;
+  inStock?: boolean;
   // undefined = no mostrar precio; null = "Consultar precio".
   price?: string | null;
   currency?: string;
@@ -25,7 +23,7 @@ export function ProductCard({
   brandName,
   imageUrl,
   imageAlt,
-  availability,
+  inStock,
   price,
   currency,
   priority = false,
@@ -47,9 +45,9 @@ export function ProductCard({
             priority={priority}
           />
         )}
-        {availability && (
-          <AvailabilityBadge
-            availability={availability}
+        {inStock !== undefined && (
+          <StockBadge
+            inStock={inStock}
             className="absolute left-2 top-2 bg-white/95 shadow-sm"
           />
         )}

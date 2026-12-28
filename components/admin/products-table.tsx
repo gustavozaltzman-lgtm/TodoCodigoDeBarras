@@ -21,6 +21,7 @@ type ProductRow = {
   status: Status;
   isFeatured: boolean;
   price: string | null;
+  stock: number | null;
   currency: string;
   brandName: string | null;
   categoryName: string | null;
@@ -28,7 +29,7 @@ type ProductRow = {
 };
 
 export type ProductSortLinks = Record<
-  "name" | "brand" | "category" | "status" | "featured" | "price",
+  "name" | "brand" | "category" | "status" | "featured" | "price" | "stock",
   { href: string; direction: SortDir | null }
 >;
 
@@ -111,6 +112,7 @@ export function ProductsTable({
               <SortableTh label="Marca" {...sortLinks.brand} />
               <SortableTh label="Categorías" {...sortLinks.category} />
               <SortableTh label="Precio" {...sortLinks.price} />
+              <SortableTh label="Stock" {...sortLinks.stock} />
               <SortableTh label="Estado" {...sortLinks.status} />
               <SortableTh label="Destacado" {...sortLinks.featured} />
               <th className="px-4 py-2 text-right">Acciones</th>
@@ -140,6 +142,7 @@ export function ProductsTable({
                       })}`
                     : "—"}
                 </td>
+                <td className="px-4 py-2 text-secondary">{product.stock ?? "—"}</td>
                 <td className="px-4 py-2">
                   <StatusSelectForm
                     id={product.id}
@@ -165,7 +168,7 @@ export function ProductsTable({
             ))}
             {items.length === 0 && (
               <tr>
-                <td colSpan={8} className="px-4 py-8 text-center text-secondary">
+                <td colSpan={9} className="px-4 py-8 text-center text-secondary">
                   No hay productos que coincidan con el filtro.
                 </td>
               </tr>

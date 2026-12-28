@@ -203,7 +203,7 @@ function SupplyGroup({
                 brandName={card.brandName}
                 imageUrl={card.imageUrl}
                 imageAlt={card.imageAlt}
-                availability={card.availability}
+                inStock={card.inStock}
               />
               <ul className="mt-2 space-y-1 text-xs text-secondary">
                 {card.checks.map((check) => (

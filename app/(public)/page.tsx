@@ -1,3 +1,4 @@
+import { hasStock } from "@/lib/stock";
 import Image from "next/image";
 import Link from "next/link";
 import { getPublishedTopCategories } from "@/features/categories/queries";
@@ -315,7 +316,7 @@ export default async function Home() {
                   brandName={product.brand?.name}
                   imageUrl={product.images[0]?.url}
                   imageAlt={product.images[0]?.alt}
-                  availability={product.availability}
+                  inStock={hasStock(product.stock)}
                   price={product.price}
                   currency={product.currency}
                   priority={index === 0}

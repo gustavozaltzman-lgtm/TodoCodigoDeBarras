@@ -13,7 +13,8 @@ import { ProductGallery } from "@/components/catalog/product-gallery";
 import { ProductSpecifications } from "@/components/catalog/product-specifications";
 import { ProductDocuments } from "@/components/catalog/product-documents";
 import { ProductCard } from "@/components/catalog/product-card";
-import { AvailabilityBadge } from "@/components/catalog/availability-badge";
+import { StockBadge } from "@/components/catalog/stock-badge";
+import { hasStock } from "@/lib/stock";
 import { InquiryForm } from "@/components/forms/inquiry-form";
 import {
   buildWhatsAppUrl,
@@ -25,12 +26,6 @@ import { ProductPrice } from "@/components/catalog/product-price";
 
 export const revalidate = 300;
 
-const AVAILABILITY_SCHEMA = {
-  in_stock: "InStock",
-  out_of_stock: "OutOfStock",
-  preorder: "PreOrder",
-  discontinued: "Discontinued",
-} as const;
 const CONDITION_SCHEMA = {
   new: "NewCondition",
   refurbished: "RefurbishedCondition",
@@ -113,7 +108,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         brandName={item.brand?.name}
         imageUrl={item.images[0]?.url}
         imageAlt={item.images[0]?.alt}
-        availability={item.availability}
+        inStock={hasStock(item.stock)}
         price={item.price}
         currency={item.currency}
       />
@@ -153,7 +148,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
             priceCurrency: product.currency,
             valueAddedTaxIncluded: false,
           },
-          availability: `https://schema.org/${AVAILABILITY_SCHEMA[product.availability]}`,
+          // Sin stock cargado no se afirma "agotado": se omite el dato.
+          availability: hasStock(product.stock) ? "https://schema.org/InStock" : undefined,
           itemCondition: `https://schema.org/${CONDITION_SCHEMA[product.condition]}`,
         }
       : undefined,
@@ -218,7 +214,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {product.name}
           </h1>
           <div className="mt-2">
-            <AvailabilityBadge availability={product.availability} />
+            <StockBadge inStock={hasStock(product.stock)} />
           </div>
           <div className="mt-3">
             <ProductPrice price={product.price} currency={product.currency} size="lg" />

@@ -133,7 +133,7 @@ export async function getCatalogProducts(filters: CatalogFilters) {
         name: products.name,
         slug: products.slug,
         shortDescription: products.shortDescription,
-        availability: products.availability,
+        inStock: sql<boolean>`coalesce(${products.stock}, 0) >= 1`,
         price: products.price,
         currency: products.currency,
         brandName: brands.name,

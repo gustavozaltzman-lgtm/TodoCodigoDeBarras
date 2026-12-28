@@ -37,7 +37,7 @@ function parseProductForm(formData: FormData) {
     costPrice: (formData.get("costPrice") as string | null) ?? null,
     vatCoefficient: (formData.get("vatCoefficient") as string | null) ?? null,
     condition: formData.get("condition") || "new",
-    availability: formData.get("availability") || "in_stock",
+    stock: (formData.get("stock") as string | null) ?? null,
     shortDescription: formData.get("shortDescription") || undefined,
     description: formData.get("description") || undefined,
     status: formData.get("status"),

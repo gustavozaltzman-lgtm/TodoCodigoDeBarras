@@ -162,7 +162,9 @@ Tablas principales:
 - **`products`** — productos, con `sku` (único), `mpn`, `price` (precio
   de lista SIN IVA, se muestra como "USD X + IVA"), `vat_coefficient`
   (1,21 / 1,105, interno), `cost_price` (interno, hoy vacío) y `currency`
-  (USD), `condition`, `availability`, `status` de publicación,
+  (USD), `condition`, `stock` (interno;
+  se publica solo "En stock" si es >= 1, si no "Consultar stock";
+  `availability` quedó sin uso), `status` de publicación,
   `is_featured`
 - **`product_images`**, **`product_specifications`**, **`product_documents`**
   — datos hijos de producto (imágenes, specs técnicas, fichas/manuales)

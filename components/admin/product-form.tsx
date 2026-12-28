@@ -22,7 +22,7 @@ type Product = {
   costPrice: string | null;
   vatCoefficient: string | null;
   condition: "new" | "refurbished" | "used";
-  availability: "in_stock" | "out_of_stock" | "preorder" | "discontinued";
+  stock: number | null;
   shortDescription: string | null;
   description: string | null;
   status: "draft" | "published" | "hidden" | "archived";
@@ -258,20 +258,21 @@ export function ProductForm({
           </select>
         </div>
         <div className="space-y-1">
-          <label htmlFor="availability" className={labelClass}>
-            Disponibilidad
+          <label htmlFor="stock" className={labelClass}>
+            Stock (cantidad)
           </label>
-          <select
-            id="availability"
-            name="availability"
-            defaultValue={product?.availability ?? "in_stock"}
-            className={`${inputClass} cursor-pointer`}
-          >
-            <option value="in_stock">En stock</option>
-            <option value="out_of_stock">Sin stock</option>
-            <option value="preorder">A pedido</option>
-            <option value="discontinued">Discontinuado</option>
-          </select>
+          <input
+            id="stock"
+            name="stock"
+            type="number"
+            step="1"
+            defaultValue={product?.stock ?? ""}
+            className={inputClass}
+          />
+          <p className="text-xs text-secondary">
+            1 o más: &quot;En stock&quot;. 0, negativo o vacío: &quot;Consultar stock&quot;. La
+            cantidad no se publica.
+          </p>
         </div>
       </div>
 

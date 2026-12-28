@@ -54,9 +54,19 @@ export const productSchema = z.object({
       return n.toFixed(3);
     }),
   condition: z.enum(["new", "refurbished", "used"]).default("new"),
-  availability: z
-    .enum(["in_stock", "out_of_stock", "preorder", "discontinued"])
-    .default("in_stock"),
+  stock: z
+    .string()
+    .trim()
+    .nullable()
+    .transform((v, ctx) => {
+      if (!v) return null;
+      const n = Number(v);
+      if (!Number.isInteger(n) || Math.abs(n) > 1000000) {
+        ctx.addIssue({ code: "custom", message: "Stock: ingresá un número entero" });
+        return z.NEVER;
+      }
+      return n;
+    }),
   shortDescription: z.string().trim().optional(),
   description: z.string().trim().optional(),
   status: z.enum(["draft", "published", "hidden", "archived"]),
